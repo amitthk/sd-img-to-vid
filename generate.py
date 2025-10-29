@@ -10,7 +10,7 @@ INSTALLATION:
     python -c "from diffusers import StableVideoDiffusionPipeline; import torch; pipe = StableVideoDiffusionPipeline.from_pretrained('stabilityai/stable-video-diffusion-img2vid', torch_dtype=torch.float16, variant='fp16'); pipe.save_pretrained('model_video'); print('Model saved to model_video folder')"
 
 3. Run script (will use local model):
-    ./venv/bin/python generate.py
+    python image_to_video.py
 
 Model size: ~5GB
 Location: model_video/ folder
@@ -37,7 +37,6 @@ print(f"Loading Stable Video Diffusion model...")
 pipe = StableVideoDiffusionPipeline.from_pretrained(
     "model_video",  # Load from local folder instead of downloading
     torch_dtype=dtype,
-    variant="fp16" if device == "cuda" else None,
     local_files_only=True  # Only use local files
 )
 
